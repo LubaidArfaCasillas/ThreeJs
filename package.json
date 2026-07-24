@@ -1,0 +1,16 @@
+{
+  "name": "web-gadget-3d",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "three": "^0.160.0",
+    "animejs": "^3.2.1"
+  }
+}

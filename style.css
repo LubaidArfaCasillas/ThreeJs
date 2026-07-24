@@ -1,0 +1,747 @@
+/* ======================================================
+   OCEANX-INSPIRED THEME
+   Deep ocean dark navy  ·  Cyan aqua accent  ·  DM Sans
+   Reference: 2025.oceanx.org
+   ====================================================== */
+
+/* Core CSS Variables — OceanX Palette */
+:root {
+  --bg-color:       #000d15;        /* OceanX preloader background */
+  --bg-deep:        #00263e;        /* OceanX deep navy (cards, CTA) */
+  --bg-mid:         rgba(0, 38, 62, 0.45);
+  --accent-cyan:    #90e0ef;        /* OceanX signature cyan-aqua */
+  --accent-orange:  #ff7438;        /* OceanX dot accent */
+  --text-primary:   #ffffff;
+  --text-secondary: #bdcbd3;        /* OceanX cool gray-blue */
+  --text-muted:     rgba(189, 203, 211, 0.45);
+  --glass-bg:       rgba(0, 38, 62, 0.4);
+  --glass-border:   rgba(144, 224, 239, 0.12);
+  --glass-hover:    rgba(0, 38, 62, 0.65);
+  --font-display:   'DM Sans', sans-serif;
+  --font-body:      'DM Sans', sans-serif;
+  --font-mono:      'DM Mono', monospace;
+  --transition-smooth: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* OceanX dashed border pattern */
+  --dashed-border: repeating-linear-gradient(
+    90deg,
+    rgba(144, 224, 239, 0.25) 0,
+    rgba(144, 224, 239, 0.25) 2px,
+    transparent 0,
+    transparent 6px
+  );
+}
+
+/* ── Reset & Base ────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  /* OceanX: deep dark navy base with subtle ocean-depth radial gradient */
+  background-color: var(--bg-color);
+  background-image:
+    radial-gradient(ellipse at 65% 40%, rgba(0, 55, 90, 0.55) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(0, 30, 55, 0.4) 0%, transparent 50%);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+/* ── Three.js Canvas ─────────────────────────────────── */
+/* Inside .hero-section (position: relative) so it scrolls with hero */
+#webgl-canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+/* ── App Container ───────────────────────────────────── */
+.app-container {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ══════════════════════════════════════════════════════
+   HEADER & NAV  —  OceanX: fixed, minimal, dashed border
+   ══════════════════════════════════════════════════════ */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.6rem;
+  height: 6.4rem;
+  width: 100%;
+  pointer-events: auto;
+  position: relative;
+}
+
+
+
+.logo {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.95rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.logo span {
+  color: var(--accent-cyan);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2.6rem;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--accent-cyan);
+}
+
+/* ══════════════════════════════════════════════════════
+   BUTTONS
+   ══════════════════════════════════════════════════════ */
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+  font-weight: 600;
+  transition: var(--transition-smooth);
+}
+
+/* Primary nav button — white pill, OceanX style */
+.btn-primary {
+  background: #ffffff;
+  color: var(--bg-color);
+  padding: 0.7rem 1.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  border-radius: 10rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-primary:hover {
+  background: var(--accent-cyan);
+  box-shadow: 0 0 20px rgba(144, 224, 239, 0.3);
+}
+
+/* ══════════════════════════════════════════════════════
+   HERO SECTION
+   ══════════════════════════════════════════════════════ */
+.hero-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 5% 5% 5%;
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.hero-content {
+  max-width: 500px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  position: relative;
+  z-index: 3;
+}
+
+/* ── Badge — OceanX: cyan square ■ + mono uppercase ─── */
+.badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: transparent;
+  border: none;
+  color: var(--accent-cyan);
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+}
+
+/* OceanX cyan square prefix */
+.badge::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+/* ── Hero Title ─────────────────────────────────────── */
+.hero-title {
+  font-family: var(--font-display);
+  font-size: 4.4rem;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.08;
+  letter-spacing: -0.12rem;
+  color: var(--text-primary);
+}
+
+/* Accent text — use OceanX cyan instead of gradient */
+.gradient-text {
+  background: none !important;
+  -webkit-background-clip: unset !important;
+  background-clip: unset !important;
+  -webkit-text-fill-color: var(--accent-cyan) !important;
+  color: var(--accent-cyan) !important;
+}
+
+/* ── Hero Description ───────────────────────────────── */
+.hero-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.75;
+  max-width: 380px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.4rem;
+}
+
+/* ── CTA Button — OceanX white pill with animated dot ── */
+.btn-cta {
+  background: #ffffff;
+  color: var(--bg-color);
+  padding: 0.85rem 3.8rem 0.85rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border-radius: 10rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: none;
+}
+
+/* Animated cyan dot — OceanX signature hover effect */
+.btn-cta::after {
+  content: '';
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%) scale(0.35);
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: var(--accent-cyan);
+  transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.btn-cta:hover::after {
+  transform: translateY(-50%) scale(1);
+}
+
+.btn-cta:hover {
+  box-shadow: 0 8px 28px rgba(144, 224, 239, 0.25);
+}
+
+/* Transparent glass variant */
+.btn-secondary {
+  background: rgba(0, 38, 62, 0.6);
+  border: 1px solid rgba(144, 224, 239, 0.22);
+  color: var(--text-primary);
+  padding: 0.85rem 2rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  border-radius: 10rem;
+}
+
+.btn-secondary:hover {
+  background: var(--bg-deep);
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 16px rgba(144, 224, 239, 0.15);
+}
+
+/* ── Feature Cards ──────────────────────────────────── */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-top: 0.6rem;
+}
+
+.feature-card {
+  background: rgba(0, 38, 62, 0.5);
+  border: 1px solid rgba(144, 224, 239, 0.1);
+  padding: 1.1rem 1.2rem;
+  border-radius: 4px;
+  transition: var(--transition-smooth);
+}
+
+.feature-card:hover {
+  border-color: rgba(144, 224, 239, 0.32);
+  background: rgba(0, 38, 62, 0.75);
+  transform: translateY(-2px);
+}
+
+.feature-card h4 {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  color: var(--accent-cyan);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.feature-card p {
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCROLL / DRAG GUIDE
+   ══════════════════════════════════════════════════════ */
+.interaction-guide {
+  position: absolute;
+  bottom: 2rem;
+  right: 5%;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  letter-spacing: 2px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.mouse-icon {
+  width: 17px;
+  height: 26px;
+  border: 1px solid rgba(144, 224, 239, 0.3);
+  border-radius: 9px;
+  position: relative;
+}
+
+.mouse-icon .wheel {
+  width: 3px;
+  height: 5px;
+  background: var(--accent-cyan);
+  border-radius: 2px;
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scrollWheel 1.5s infinite;
+}
+
+@keyframes scrollWheel {
+  0%   { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, 8px); }
+}
+
+/* Scroll Down Arrow */
+.scroll-down-btn {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  text-decoration: none;
+  transition: color 0.3s ease;
+  animation: bounceDown 2s infinite;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+.scroll-down-btn:hover { color: var(--accent-cyan); }
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%       { transform: translateX(-50%) translateY(8px); }
+}
+
+/* ══════════════════════════════════════════════════════
+   LOADING OVERLAY
+   ══════════════════════════════════════════════════════ */
+.loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: var(--bg-color);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s ease;
+}
+
+.loader-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.loader-content h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.6rem;
+  letter-spacing: -0.02rem;
+  color: var(--text-primary);
+}
+
+.loader-content p {
+  color: var(--accent-cyan);
+  letter-spacing: 3px;
+  font-size: 0.68rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(144, 224, 239, 0.2);
+  border-top-color: var(--accent-cyan);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .navbar { padding: 0 1.3rem; }
+
+  .hero-section {
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    padding-top: 15vh;
+  }
+  .hero-content {
+    max-width: 100%;
+    margin-top: 2rem;
+  }
+  .hero-title { font-size: 3rem; letter-spacing: -0.08rem; }
+
+  .nav-links       { display: none; }
+  .interaction-guide { display: none; }
+
+  #webgl-canvas { width: 100%; left: 0; }
+}
+
+/* ══════════════════════════════════════════════════════
+   SUBPAGES  (Specs & About)
+   ══════════════════════════════════════════════════════ */
+.content-container {
+  max-width: 800px;
+  width: 90%;
+  margin: 3rem auto;
+  padding: 3rem;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 4px;
+  pointer-events: auto;
+}
+
+.content-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: var(--text-primary);
+  letter-spacing: -0.08rem;
+}
+
+.content-text {
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+  line-height: 1.75;
+  margin-bottom: 1.5rem;
+}
+
+/* Specs Table */
+.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 2rem;
+}
+
+.specs-table tr {
+  border-bottom: 1px solid rgba(144, 224, 239, 0.08);
+}
+
+.specs-table tr:last-child { border-bottom: none; }
+.specs-table td { padding: 1.2rem 0; }
+
+.specs-table td.label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--accent-cyan);
+  width: 35%;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.specs-table td.value {
+  color: var(--text-secondary);
+  font-size: 0.93rem;
+}
+
+/* ══════════════════════════════════════════════════════
+   SCROLL SECTIONS
+   ══════════════════════════════════════════════════════ */
+.scroll-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 8rem 5%;
+  background: linear-gradient(
+    180deg,
+    var(--bg-color) 0%,
+    rgba(0, 38, 62, 0.25) 40%,
+    rgba(0, 38, 62, 0.25) 60%,
+    var(--bg-color) 100%
+  );
+  border-top: 1px solid rgba(144, 224, 239, 0.08);
+}
+
+.scroll-section-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ── Section Badge — OceanX ■ + mono ───────────────── */
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: transparent;
+  color: var(--accent-cyan);
+  padding: 0;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 1.8rem;
+}
+
+.section-badge::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-cyan);
+  flex-shrink: 0;
+}
+
+/* ── Section Title ──────────────────────────────────── */
+.section-title {
+  font-family: var(--font-display);
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.1rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+/* cyan accent in section title */
+.section-title .gradient-text {
+  -webkit-text-fill-color: var(--accent-cyan) !important;
+  color: var(--accent-cyan) !important;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.97rem;
+  max-width: 580px;
+  margin: 0 auto 4rem auto;
+  line-height: 1.75;
+}
+
+/* ── Detail Grid ────────────────────────────────────── */
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  text-align: left;
+}
+
+/* ── Detail Card ────────────────────────────────────── */
+.detail-card {
+  background: rgba(0, 38, 62, 0.45);
+  border: 1px solid rgba(144, 224, 239, 0.1);
+  border-radius: 4px;
+  padding: 1.8rem;
+  transition: var(--transition-smooth);
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.detail-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.detail-card:hover {
+  border-color: rgba(144, 224, 239, 0.3);
+  background: rgba(0, 38, 62, 0.72);
+  transform: translateY(-4px);
+}
+
+.detail-icon {
+  display: none;
+}
+
+.detail-card h3 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  margin-bottom: 0.7rem;
+  color: var(--accent-cyan);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.detail-card p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+/* ══════════════════════════════════════════════════════
+   CTA SECTION — OceanX: dark deep navy background
+   ══════════════════════════════════════════════════════ */
+.cta-section {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 6rem 5% 8rem 5%;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  background: var(--bg-deep);
+  border-top: 1px solid rgba(144, 224, 239, 0.1);
+}
+
+.cta-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cta-inner { max-width: 680px; margin: 0 auto; }
+
+
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+/* Secondary link button — transparent glass */
+.btn-secondary-link {
+  display: inline-block;
+  text-decoration: none;
+  background: rgba(144, 224, 239, 0.06);
+  border: 1px solid rgba(144, 224, 239, 0.2);
+  color: var(--text-primary);
+  padding: 0.85rem 2.2rem;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 10rem;
+  letter-spacing: 0.3px;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+}
+
+.btn-secondary-link:hover {
+  background: rgba(144, 224, 239, 0.12);
+  border-color: var(--accent-cyan);
+  transform: translateY(-2px);
+}
+
+/* ══════════════════════════════════════════════════════
+   SCROLL REVEAL
+   ══════════════════════════════════════════════════════ */
+.scroll-reveal-section {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.scroll-reveal-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE — Scroll Sections
+   ══════════════════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .detail-grid    { grid-template-columns: 1fr 1fr; }
+  .section-title  { font-size: 2.2rem; }
+  .scroll-section { padding: 5rem 5%; }
+}
+
+@media (max-width: 600px) {
+  .detail-grid   { grid-template-columns: 1fr; }
+  .section-title { font-size: 1.8rem; }
+}

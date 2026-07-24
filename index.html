@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Vision Pro - Spatial Computing Showcase</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Jelajahi Apple Vision Pro secara interaktif dalam tampilan 3D. Komputer spasial revolusioner dengan dual micro-OLED, chip M2 & R1, dan visionOS.">
+  <meta name="keywords" content="Apple Vision Pro, spatial computing, VR headset, 3D showcase, visionOS, micro-OLED, mixed reality">
+  <meta name="author" content="Vision. Showcase">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Apple Vision Pro - Spatial Computing Showcase">
+  <meta property="og:description" content="Jelajahi Apple Vision Pro secara interaktif dalam tampilan 3D. Komputer spasial revolusioner dengan dual micro-OLED dan chip M2 & R1.">
+  <meta property="og:image" content="./image.png">
+  <meta property="og:locale" content="id_ID">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Apple Vision Pro - Spatial Computing Showcase">
+  <meta name="twitter:description" content="Jelajahi Apple Vision Pro secara interaktif dalam tampilan 3D. Komputer spasial revolusioner dengan dual micro-OLED dan chip M2 & R1.">
+  <meta name="twitter:image" content="./image.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./image.png">
+  <link rel="apple-touch-icon" href="./image.png">
+
+  <!-- Google Fonts: DM Sans (display/body) + DM Mono (technical/mono) — OceanX inspired -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Overlay UI -->
+  <div class="app-container">
+    <header class="navbar">
+      <div class="logo">VISION<span>.</span></div>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Features</a>
+        <a href="specs.html">Specs</a>
+        <a href="about.html">About</a>
+      </nav>
+      <button class="btn-primary">Pre-order</button>
+    </header>
+
+    <main class="hero-section">
+      <!-- Canvas Three.js 3D Scene - di dalam hero section agar tidak muncul di section lain -->
+      <canvas id="webgl-canvas"></canvas>
+      <div class="hero-content">
+        <div class="badge animate-el">SPATIAL COMPUTING</div>
+        <h1 class="hero-title animate-el">
+          Welcome to the Era of<br>
+          <span class="gradient-text">Spatial Computing</span>
+        </h1>
+        <p class="hero-desc animate-el">
+          Apple Vision Pro memadukan konten digital dengan dunia fisik secara mulus, memungkinkan Anda untuk bekerja, menonton, bermain, dan terhubung dengan cara yang belum pernah ada sebelumnya.
+        </p>
+        
+        <div class="hero-actions animate-el">
+          <button class="btn-cta">Explore 3D Model</button>
+        </div>
+
+        <div class="features-grid animate-el">
+          <div class="feature-card">
+            <h4>Dual micro-OLED</h4>
+            <p>23 juta piksel untuk ketajaman visual luar biasa di setiap mata.</p>
+          </div>
+          <div class="feature-card">
+            <h4>R1 & M1 Chips</h4>
+            <p>Pemrosesan real-time bebas delay dengan sistem chip ganda Apple.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Placeholder container or instruction overlay for 3D interactions -->
+      <div class="interaction-guide">
+        <div class="mouse-icon">
+          <div class="wheel"></div>
+        </div>
+        <span>Drag to rotate • Scroll to explore</span>
+      </div>
+
+      <!-- Scroll down arrow -->
+      <a href="#scroll-features" class="scroll-down-btn" aria-label="Scroll down">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </main>
+  </div>
+
+  <!-- Section 2: Detail Features -->
+  <section class="scroll-section" id="scroll-features">
+    <div class="scroll-section-inner">
+      <div class="section-badge">DEEPER LOOK</div>
+      <h2 class="section-title">Dirancang untuk <span class="gradient-text">Masa Depan</span></h2>
+      <p class="section-subtitle">Setiap detail Apple Vision Pro dipikirkan untuk memberikan pengalaman yang tak tertandingi.</p>
+
+      <div class="detail-grid">
+        <div class="detail-card scroll-reveal">
+          <div class="detail-icon">👁️</div>
+          <h3>Eye Tracking</h3>
+          <p>Sistem pelacakan mata presisi tinggi menggunakan infrared LED dan kamera. Navigasi cukup dengan memandang elemen yang diinginkan.</p>
+        </div>
+        <div class="detail-card scroll-reveal">
+          <div class="detail-icon">🖐️</div>
+          <h3>Hand Tracking</h3>
+          <p>Gunakan tangan Anda sebagai controller alami. Pinch, swipe, dan gesture lainnya dikenali tanpa aksesori tambahan.</p>
+        </div>
+        <div class="detail-card scroll-reveal">
+          <div class="detail-icon">🔊</div>
+          <h3>Spatial Audio</h3>
+          <p>Audio ray tracing dan dynamic head tracking menciptakan suara yang terasa datang dari lingkungan sekitar Anda secara nyata.</p>
+        </div>
+        <div class="detail-card scroll-reveal">
+          <div class="detail-icon">🌐</div>
+          <h3>visionOS</h3>
+          <p>Sistem operasi spasial pertama Apple. Jalankan aplikasi iPad & iPhone secara native, sekarang dalam ruang tiga dimensi.</p>
+        </div>
+        <div class="detail-card scroll-reveal">
+          <div class="detail-icon">📷</div>
+          <h3>12 Kamera & 5 Sensor</h3>
+          <p>Termasuk LiDAR Scanner untuk pemetaan 3D ruang sekitar secara presisi dan real-time passthrough berkualitas tinggi.</p>
+        </div>
+        <div class="detail-card scroll-reveal">
+          <div class="detail-icon">⚡</div>
+          <h3>Latensi 12ms</h3>
+          <p>Chip R1 memproses semua input sensor, kamera, dan mikrofon dengan latensi hanya 12ms — lebih cepat dari kedipan mata manusia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: CTA -->
+  <section class="cta-section scroll-reveal-section">
+    <div class="cta-inner">
+      <h2 class="section-title">Siap Memasuki Era Baru?</h2>
+      <p class="section-subtitle">Rasakan sendiri bagaimana komputasi spasial mengubah cara Anda bekerja dan berkreasi.</p>
+      <div class="cta-buttons">
+        <button class="btn-cta">Explore 3D Model</button>
+        <a href="specs.html" class="btn-secondary-link">Lihat Spesifikasi</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading Screen -->
+  <div id="loader" class="loader-container">
+    <div class="loader-content">
+      <div class="spinner"></div>
+      <h2>Loading Experience...</h2>
+      <p>Initializing 3D Environment</p>
+    </div>
+  </div>
+
+  <!-- Main script -->
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
